@@ -78,6 +78,7 @@ test("号数未選択では早く来る順5件に号数・時刻・行き先が�
 
 test("鶴町一丁目71号で次の3便が表示される", async ({ page }) => {
   const errors = attachErrorCollector(page);
+  await freezeNow(page, "2026-09-01T10:00:00+09:00");
   await waitForData(page);
   await selectRoute(
     page,
@@ -183,6 +184,7 @@ test("主表示の秒カウントと24:07の翌日00:07表示を両立する", a
 
 test("再読み込み後は停留所だけ復元し、号数・方面は未選択に戻る", async ({ page }) => {
   const errors = attachErrorCollector(page);
+  await freezeNow(page, "2026-09-01T10:00:00+09:00");
   await waitForData(page);
   await selectRoute(
     page,
@@ -293,6 +295,7 @@ test("GPS拒否時は全停留所から手動選択できる", async ({ browser,
 
 test("Service Worker v59でオフラインでもextra側91号を利用できる", async ({ context, page }) => {
   const errors = attachErrorCollector(page);
+  await freezeNow(page, "2026-09-20T10:00:00+09:00");
   await waitForData(page);
 
   const swState = await page.evaluate(async () => {
